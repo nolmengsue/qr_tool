@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Code → QR Tool</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Generate → QR</h1>
+      <!-- <p>Paste HTML, CSS, JavaScript, text or a URL and generate a QR code.</p> -->
+    </div>
+    <button id="themeBtn" class="icon-btn" title="Toggle theme">☾</button>
+  </header>
+
+  <main class="container">
+    <section class="panel editor-panel">
+      <div class="panel-head">
+        <div>
+          <h2>Input</h2>
+          <span id="counter">0 characters</span>
+        </div>
+        <button id="clearBtn" class="secondary">Clear</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" data-type="text">Text / URL</button>
+      </div>
+
+      <textarea id="input" spellcheck="false"
+        placeholder="Paste your text, URL, HTML, CSS or JavaScript here..."></textarea>
+
+      <div class="settings">
+        <label>
+          QR Size
+          <select id="size">
+            <option value="180">180 × 180</option>
+            <option value="256" selected>256 × 256</option>
+            <option value="320">320 × 320</option>
+            <option value="400">400 × 400</option>
+            <option value="512">512 × 512</option>
+          </select>
+        </label>
+
+        <label>
+          Error Correction
+          <select id="level">
+            <option value="L">Low (7%)</option>
+            <option value="M" selected>Medium (15%)</option>
+            <option value="Q">Quartile (25%)</option>
+            <option value="H">High (30%)</option>
+          </select>
+        </label>
+
+        <label>
+          QR Color
+          <input id="darkColor" type="color" value="#111827" />
+        </label>
+
+        <label>
+          Background
+          <input id="lightColor" type="color" value="#ffffff" />
+        </label>
+      </div>
+
+      <div class="actions">
+        <button id="generateBtn" class="primary">Generate QR</button>
+        <button id="copyBtn" class="secondary">Copy Content</button>
+      </div>
+    </section>
+
+    <section class="panel preview-panel">
+      <div class="panel-head">
+        <div>
+          <h2>QR Preview</h2>
+          <span id="status">Ready</span>
+        </div>
+      </div>
+
+      <div class="qr-stage">
+        <div id="qrcode" class="qr-box"></div>
+        <p id="emptyMessage">Your QR code will appear here.</p>
+      </div>
+
+      <div class="download-actions">
+        <button id="pngBtn" class="primary" disabled>Download PNG</button>
+        <button id="svgBtn" class="secondary" disabled>Download SVG</button>
+      </div>
+
+      <!-- <div class="info">
+        <strong>Tip</strong>
+        <p>
+          For large HTML/CSS/JS projects, don't store the entire code directly
+          inside the QR. Host the project or save it behind a short URL, then
+          generate the QR from that URL.
+        </p>
+      </div> -->
+    </section>
+  </main>
+
+  <footer>
+    Code → QR Tool · Runs in the browser
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
